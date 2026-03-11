@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* ── Typography ── */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+/* ── Animation keyframes ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes blurIn {
+  from { opacity: 0; filter: blur(12px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes textReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+  50%      { box-shadow: 0 0 30px 4px rgba(251, 191, 36, 0.15); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Reveal utility classes ── */
+.reveal {
+  opacity: 0;
+}
+.reveal.revealed {
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-fade-up.revealed    { animation-name: fadeUp; animation-duration: 0.9s; }
+.reveal-fade-down.revealed  { animation-name: fadeDown; animation-duration: 0.9s; }
+.reveal-fade-left.revealed  { animation-name: fadeLeft; animation-duration: 1s; }
+.reveal-fade-right.revealed { animation-name: fadeRight; animation-duration: 1s; }
+.reveal-fade-in.revealed    { animation-name: fadeIn; animation-duration: 0.8s; }
+.reveal-scale-in.revealed   { animation-name: scaleIn; animation-duration: 0.8s; }
+.reveal-blur-in.revealed    { animation-name: blurIn; animation-duration: 1s; }
+
+/* Stagger children helper */
+.stagger-children.revealed > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger-children.revealed > *:nth-child(2)  { animation-delay: 120ms; }
+.stagger-children.revealed > *:nth-child(3)  { animation-delay: 240ms; }
+.stagger-children.revealed > *:nth-child(4)  { animation-delay: 360ms; }
+.stagger-children.revealed > *:nth-child(5)  { animation-delay: 480ms; }
+.stagger-children.revealed > *:nth-child(6)  { animation-delay: 600ms; }
+.stagger-children.revealed > *:nth-child(7)  { animation-delay: 720ms; }
+.stagger-children.revealed > *:nth-child(8)  { animation-delay: 840ms; }
+.stagger-children.revealed > *:nth-child(9)  { animation-delay: 960ms; }
+.stagger-children.revealed > *:nth-child(10) { animation-delay: 1080ms; }
+.stagger-children.revealed > *:nth-child(11) { animation-delay: 1200ms; }
+.stagger-children.revealed > *:nth-child(12) { animation-delay: 1320ms; }
+
+/* ── Card hover lift effect ── */
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(251, 191, 36, 0.08);
+}
+
+/* ── Animated gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706, #fbbf24);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ── Shimmer line decoration ── */
+.shimmer-line {
+  background: linear-gradient(90deg, transparent, rgba(251,191,36,0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ── Glow pulse for CTA ── */
+.glow-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ── Grain texture overlay ── */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Mobile menu slide ── */
+.mobile-menu-enter {
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Lightbox backdrop ── */
+.lightbox-enter {
+  animation: fadeIn 0.3s ease both;
+}
+.lightbox-content {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* ── Page transition — curtain wipe ── */
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1c1917 50%, #78350f 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.page-overlay-in {
+  animation: wipeIn 0.4s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.page-overlay-hold {
+  transform: scaleX(1);
+}
+.page-overlay-out {
+  transform: scaleX(1);
+  transform-origin: right;
+  animation: wipeOut 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes wipeIn {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes wipeOut {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+.page-content-enter {
+  animation: contentReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Reduced motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; }
+}
